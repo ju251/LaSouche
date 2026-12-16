@@ -1,6 +1,0 @@
-# Enregistrements de voix : on ne les publie pas sur GitHub
-enregistrements/
-
-# Fichiers temporaires de Python
-__pycache__/
-*.pyc
