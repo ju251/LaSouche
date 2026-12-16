@@ -1,0 +1,17 @@
+[Unit]
+Description=Projet voix + gestes rejoués par tag NFC
+After=sound.target
+
+[Service]
+# Utilisateur qui lance le programme (le tien)
+User=djou
+WorkingDirectory=/home/djou/projet
+ExecStart=/usr/bin/python3 /home/djou/projet/projet_pi.py
+# Affiche les messages tout de suite dans le journal
+Environment=PYTHONUNBUFFERED=1
+# Si le programme s'arrête (ex. Mega débranchée), on le relance après 5 secondes
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
