@@ -7,8 +7,46 @@ Un projet **Arduino Mega + Raspberry Pi 4** en deux parties :
 
 ---
 
+## 📥 Accéder au code
+
+### Voir ou copier un fichier
+
+Clique sur un fichier pour voir son code. Sur la page qui s'ouvre, le bouton **Copier** (📋, « Copy raw file ») en haut à droite du code copie tout le fichier, et le bouton **Télécharger** (⬇, « Download raw file ») l'enregistre.
+
+| Fichier | Où il va | Rôle |
+|---|---|---|
+| [**projet_mega.ino**](projet_mega/projet_mega.ino) | Arduino Mega (avec l'Arduino IDE) | Capteur, DEL, lecteur de tags, boutons |
+| [**projet_pi.py**](projet_pi.py) | Raspberry Pi (`~/projet/`) | Audio, enregistrements, lecture |
+| [**projet.service**](projet.service) | Raspberry Pi (`/etc/systemd/system/`) | Démarrage automatique |
+
+### Télécharger tout le dossier
+
+👉 **[Télécharger le projet complet (.zip)](https://github.com/ju251/LaSouche/archive/refs/heads/main.zip)**
+
+Tu peux aussi cliquer sur le bouton vert **Code** en haut de la page, puis sur **Download ZIP**.
+
+### Télécharger directement sur le Raspberry Pi
+
+Ces commandes, à coller dans le terminal du Pi (Ctrl+Shift+V), mettent les fichiers directement à la bonne place, sans passer par le navigateur :
+
+```bash
+# Mettre à jour le programme du Pi, puis le relancer
+wget -O ~/projet/projet_pi.py https://raw.githubusercontent.com/ju251/LaSouche/main/projet_pi.py
+sudo systemctl restart projet
+
+# Mettre à jour le fichier du démarrage automatique
+sudo wget -O /etc/systemd/system/projet.service https://raw.githubusercontent.com/ju251/LaSouche/main/projet.service
+sudo systemctl daemon-reload
+sudo systemctl restart projet
+```
+
+Tes enregistrements, dans `~/projet/enregistrements/`, ne sont pas touchés.
+
+---
+
 ## 📑 Sommaire
 
+- [Accéder au code](#-accéder-au-code)
 - [Comment ça marche](#-comment-ça-marche)
 - [Matériel](#-matériel)
 - [Branchements](#-branchements)
@@ -312,7 +350,7 @@ Un tag NFC est **beaucoup trop petit pour contenir le code** : un NTAG215 a envi
 ## 📁 Fichiers du projet
 
 ```
-projet-nfc/
+LaSouche/
 ├── README.md                 ← ce fichier
 ├── projet_mega/
 │   └── projet_mega.ino       ← programme de l'Arduino Mega
